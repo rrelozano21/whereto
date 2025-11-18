@@ -1,14 +1,7 @@
-import express from 'express';
-import getPreferredFlights from './flightsController.js';
+import app from './app.js';
 
-const app = express();
-app.use(express.json());
-
-app.get('/api/flights/search', getPreferredFlights);
-
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => 
     console.log(`Flight API running on port ${PORT}`)
 );
-

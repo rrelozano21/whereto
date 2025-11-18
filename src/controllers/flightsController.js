@@ -1,6 +1,6 @@
-import getPreferredFlights from "./flightsService.js";
+import {getPreferredFlights, saveFlightSelection} from '../services/flightsService.js';
 
-const getPreferredFlightsController = async (req, res) => {
+export const searchFlights = async (req, res) => {
     try {
         const {
             minDepartureTime,
@@ -32,4 +32,15 @@ const getPreferredFlightsController = async (req, res) => {
     }
 }
 
-export default getPreferredFlightsController;
+export const storeSelectedFlight = async (req, res) => {
+    const {userId, flightId, carrier, score} = req.body;
+    if (!userId || !flightId || !carrier || score === null) {
+        return res.status(400).json({error: 'Missing required params'})
+    }
+    try {
+        const result = await saveFlightSelection(req.body);
+        res.json({ message: 'Flight selection stored', id: result.id});
+    } catch (error) {
+        res.status(500).json({error: error.message});        
+    }
+}
