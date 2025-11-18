@@ -1,3 +1,5 @@
+import getDistanceBNetweenAirports from "./getDistanceBetweenAirports.js";
+
 const getPreferredFly = async(departureTimeRangeMin, departureTimeRangeMax , maxFlightDuration, preferredCarrier) => {
     
     try {
@@ -50,7 +52,4 @@ const getPreferredFly = async(departureTimeRangeMin, departureTimeRangeMax , max
     
 }
 
-const getDistanceBNetweenAirports = async(code1, code2) =>{
-    return Math.random() * 1000 + 200;
-};
 getPreferredFly('2017-06-01T21:21:17.274Z', '2017-06-01T21:21:17.274Z', 50, 0.9);
